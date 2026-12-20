@@ -120,6 +120,22 @@
                 padding: 14px 16px;
                 border-left-width: 4px;
             }
+
+
+            .activities-weather-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .activities-weather-grid > div {
+                min-width: 0;
+            }
+
+            .weather-milot {
+                border-left: 1px solid rgba(26,42,108,0.12);
+                padding-left: 12px;
+            }
         }
 
 
@@ -339,6 +355,12 @@
           0% {
             transform: translate3d(0, -12px, 0) rotate(var(--nav-start-angle, 0deg));
           }
+          32% {
+            transform: translate3d(var(--nav-middle-drift, 8px), 18px, 0) rotate(var(--nav-middle-angle, 70deg));
+          }
+          68% {
+            transform: translate3d(var(--nav-second-drift, -6px), 42px, 0) rotate(var(--nav-second-angle, 130deg));
+          }
           100% {
             transform: translate3d(var(--nav-drift, 18px), 64px, 0) rotate(var(--nav-end-angle, 180deg));
           }
@@ -376,7 +398,142 @@
           display: inline;
         }
 
+        .school-map {
+          width: 100%;
+          height: 180px;
+          border: 0;
+          border-radius: 8px;
+          display: block;
+        }
+
+        .lower-map-weather {
+          max-width: 1500px;
+          margin: 0 auto 40px;
+          padding: 0 20px;
+          display: grid;
+          grid-template-columns: minmax(0, 58fr) minmax(260px, 42fr);
+          gap: 24px;
+          align-items: stretch;
+        }
+
+        .lower-map-weather > div {
+          min-width: 0;
+        }
+
+        .lower-map-panel,
+        .lower-weather-panel {
+          background: #fff;
+          border-radius: 8px;
+          padding: 14px;
+          box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+
+        .lower-map-panel h4,
+        .lower-weather-panel h4 {
+          margin-top: 0;
+        }
+
+        .lower-weather-panel {
+          min-height: 220px;
+        }
+
+        .weather-forecast-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+          height: calc(100% - 24px);
+        }
+
+        .weather-day {
+          min-width: 0;
+          border: 1px solid rgba(26,42,108,0.12);
+          border-radius: 8px;
+          padding: 10px 8px;
+          text-align: center;
+          background: linear-gradient(145deg, rgba(255,255,255,1), rgba(244,247,251,1));
+        }
+
+        .weather-day + .weather-day {
+          border-left: 1px solid rgba(26,42,108,0.12);
+        }
+
+        .weather-day-title {
+          font-weight: 700;
+          color: #1a2a6c;
+          margin-bottom: 2px;
+        }
+
+        .weather-date {
+          color: #667085;
+          font-size: 12px;
+          margin-bottom: 6px;
+        }
+
+        .weather-icon {
+          width: 54px;
+          height: 54px;
+          margin: 2px auto 4px;
+          display: block;
+          filter: drop-shadow(0 2px 2px rgba(0,0,0,0.12));
+        }
+
+        .weather-temperature {
+          font-size: 18px;
+          font-weight: 700;
+          color: #1a2a6c;
+        }
+
+        .weather-description {
+          min-height: 32px;
+          font-size: 13px;
+          margin: 4px 0;
+        }
+
+        .weather-wind {
+          color: #667085;
+          font-size: 12px;
+        }
+
+        .activities-weather-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+
+        .activities-weather-grid > div {
+          min-width: 0;
+        }
+
+        .weather-milot {
+          border-left: 1px solid rgba(26,42,108,0.12);
+          padding-left: 12px;
+        }
+
         @media (max-width: 767px) {
+        .navbar-custom .navbar-collapse {
+          position: relative;
+        }
+
+          .school-map {
+            height: 220px;
+          }
+
+          .lower-map-weather {
+            display: block;
+            margin: 20px 15px 35px;
+            padding: 0;
+          }
+
+          .lower-weather-panel {
+            margin-top: 14px;
+            min-height: 150px;
+          }
+
+          .weather-icon {
+            width: 46px;
+            height: 46px;
+          }
+
           .navbar-custom .navbar-brand {
             margin-left: 2px;
             padding-left: 12px;
@@ -389,24 +546,6 @@
             filter: drop-shadow(0 1px 1px rgba(180, 200, 210, 0.78));
           }
 
-          .mobile-menu-snow {
-            position: relative;
-            height: 48px;
-            margin: -1px 12px 0;
-            overflow: visible;
-            pointer-events: none;
-            user-select: none;
-          }
-
-          .mobile-menu-snow span {
-            position: absolute;
-            top: -12px;
-            color: #fff;
-            line-height: 1;
-            text-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
-            animation: mobile-menu-snowfall 2.8s linear infinite;
-          }
-
           .navbar-custom .navbar-nav > li {
             position: relative;
             overflow: hidden;
@@ -414,7 +553,11 @@
 
           .mobile-menu-link-snow {
             position: absolute;
-            inset: 0;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            height: auto;
             z-index: 1009;
             pointer-events: none;
             overflow: hidden;
@@ -422,30 +565,25 @@
 
           .mobile-menu-link-snow span {
             position: absolute;
-            top: -8px;
+            top: -4px;
             color: #fff;
             line-height: 1;
             text-shadow: 0 0 3px rgba(255, 255, 255, 0.88);
-            animation: mobile-link-snowfall 3.2s linear infinite;
+            animation: mobile-link-snowfall 3.4s linear infinite;
           }
 
           @keyframes mobile-link-snowfall {
             from {
               transform: translate3d(0, -3px, 0) rotate(var(--flake-start-angle, 0deg));
             }
+            35% {
+              transform: translate3d(var(--flake-middle-drift, 4px), 8px, 0) rotate(var(--flake-middle-angle, 90deg));
+            }
             to {
-              transform: translate3d(var(--flake-drift, 5px), 54px, 0) rotate(var(--flake-end-angle, 210deg));
+              transform: translate3d(var(--flake-drift, 5px), 58px, 0) rotate(var(--flake-end-angle, 210deg));
             }
           }
 
-          @keyframes mobile-menu-snowfall {
-            from {
-              transform: translate3d(0, -5px, 0) rotate(var(--menu-start-angle, 0deg));
-            }
-            to {
-              transform: translate3d(var(--menu-drift, 10px), 62px, 0) rotate(var(--menu-end-angle, 180deg));
-            }
-          }
         }
 
     </style>
@@ -544,6 +682,24 @@ Viti mësimor 1987-1988 shënon dhe fillimin e arsimit të mesëm të përgjiths
 </div>
 </div>
 
+<div class="lower-map-weather">
+  <div class="lower-map-panel">
+    <h4>Pamja satelitore e Gjimnazit Milot</h4>
+    <iframe
+      class="school-map"
+      src="https://www.google.com/maps?q=Gjimnazi+Milot+Milot+Albania&t=k&z=17&output=embed"
+      title="Pamje satelitore e Gjimnazit Milot"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen>
+    </iframe>
+  </div>
+  <div class="lower-weather-panel">
+    <h4>Moti në Milot</h4>
+    <div id="weatherMilot" aria-live="polite">Po ngarkohet...</div>
+  </div>
+</div>
+
 <!-- ======================================================== -->
 <!-- IKONA AI FLOATING (E VENDOSUR NË KËNDIN E POSHTËM DJATHTAS) -->
 <!-- ======================================================== -->
@@ -623,6 +779,120 @@ Viti mësimor 1987-1988 shënon dhe fillimin e arsimit të mesëm të përgjiths
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 
 <script>
+  async function loadMilotWeather() {
+    const weatherBox = document.getElementById('weatherMilot');
+    if (!weatherBox) return;
+
+    try {
+      const response = await fetch(
+        'https://api.open-meteo.com/v1/forecast?latitude=41.6833&longitude=19.7167&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max&timezone=Europe/Tirane&forecast_days=2'
+      );
+      if (!response.ok) throw new Error('Nuk u mor parashikimi');
+
+      const data = await response.json();
+      const todayCode = data.daily.weather_code[0];
+      const tomorrowCode = data.daily.weather_code[1];
+
+      weatherBox.innerHTML = `
+        <div class="weather-forecast-grid">
+          ${buildWeatherDay(
+            'Sot',
+            data.daily.time[0],
+            todayCode,
+            data.current.temperature_2m,
+            data.daily.temperature_2m_min[0],
+            data.daily.temperature_2m_max[0],
+            data.current.wind_speed_10m
+          )}
+          ${buildWeatherDay(
+            'Nesër',
+            data.daily.time[1],
+            tomorrowCode,
+            null,
+            data.daily.temperature_2m_min[1],
+            data.daily.temperature_2m_max[1],
+            data.daily.wind_speed_10m_max[1]
+          )}
+        </div>`;
+    } catch (error) {
+      weatherBox.textContent = 'Parashikimi nuk është i disponueshëm.';
+    }
+  }
+
+  function buildWeatherDay(title, dateValue, code, currentTemperature, minTemperature, maxTemperature, wind) {
+    const date = new Date(`${dateValue}T12:00:00`);
+    const formattedDate = new Intl.DateTimeFormat('sq-AL', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    }).format(date);
+    const temperature = currentTemperature === null
+      ? `${Math.round(minTemperature)}° / ${Math.round(maxTemperature)}°`
+      : `${Math.round(currentTemperature)}°`;
+
+    return `
+      <div class="weather-day">
+        <div class="weather-day-title">${title}</div>
+        <div class="weather-date">${formattedDate}</div>
+        ${getMilotWeatherIcon(code)}
+        <div class="weather-temperature">${temperature}</div>
+        <div class="weather-description">${getMilotWeatherText(code)}</div>
+        <div class="weather-wind">Erë ${Math.round(wind)} km/h</div>
+      </div>`;
+  }
+
+  function getMilotWeatherIcon(code) {
+    if (code === 0) {
+      return `<svg class="weather-icon" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="13" fill="#FFD66B"/>
+        <g stroke="#F7B32B" stroke-width="3" stroke-linecap="round">
+          <path d="M32 7v8M32 49v8M7 32h8M49 32h8M14.3 14.3l5.7 5.7M44 44l5.7 5.7M49.7 14.3L44 20M20 44l-5.7 5.7"/>
+        </g>
+      </svg>`;
+    }
+    if ([1, 2].includes(code)) {
+      return `<svg class="weather-icon" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="22" cy="22" r="10" fill="#FFD66B"/>
+        <g stroke="#F7B32B" stroke-width="2" stroke-linecap="round">
+          <path d="M22 6v6M22 32v6M6 22h6M32 22h6M11 11l4 4M33 33l4 4M33 11l-4 4M11 33l4-4"/>
+        </g>
+        <path d="M18 49h29a9 9 0 0 0 0-18c-2 0-4 1-6 2a13 13 0 0 0-25 2 7 7 0 0 0 2 14z" fill="#E9EEF5"/>
+      </svg>`;
+    }
+    if ([51, 53, 55, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(code)) {
+      return `<svg class="weather-icon" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 42h36a10 10 0 0 0 0-20c-3 0-6 1-8 3a15 15 0 0 0-28 3 7 7 0 0 0 0 14z" fill="#DDE6F0"/>
+        <g stroke="#5C9DED" stroke-width="3" stroke-linecap="round">
+          <path d="M24 47l-3 7M35 47l-3 7M46 47l-3 7"/>
+        </g>
+      </svg>`;
+    }
+    if ([71, 73, 75, 77, 85, 86].includes(code)) {
+      return `<svg class="weather-icon" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 38h36a10 10 0 0 0 0-20c-3 0-6 1-8 3a15 15 0 0 0-28 3 7 7 0 0 0 0 14z" fill="#E5EDF5"/>
+        <g fill="#fff" stroke="#B9CEDF" stroke-width="1">
+          <circle cx="24" cy="49" r="3"/><circle cx="36" cy="53" r="3"/><circle cx="47" cy="48" r="3"/>
+        </g>
+      </svg>`;
+    }
+    return `<svg class="weather-icon" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M14 45h36a10 10 0 0 0 0-20c-3 0-6 1-8 3a15 15 0 0 0-28 3 7 7 0 0 0 0 14z" fill="#D8E1EA"/>
+      <path d="M23 22c3-8 10-12 17-9" fill="none" stroke="#B8C5D1" stroke-width="3" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  function getMilotWeatherText(code) {
+    if (code === 0) return 'Kthjellët';
+    if ([1, 2].includes(code)) return 'Pjesërisht me re';
+    if (code === 3) return 'Me re';
+    if ([45, 48].includes(code)) return 'Mjegull';
+    if ([51, 53, 55, 56, 57].includes(code)) return 'Shi i imët';
+    if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return 'Shi';
+    if ([71, 73, 75, 77, 85, 86].includes(code)) return 'Borë';
+    if ([95, 96, 99].includes(code)) return 'Stuhia';
+    return 'Moti i ndryshueshëm';
+  }
+
   function addMobileMenuSnow() {
     if (window.innerWidth > 767) return;
 
@@ -639,50 +909,34 @@ Viti mësimor 1987-1988 shënon dhe fillimin e arsimit të mesëm të përgjiths
     if (navList) navList.classList.remove('mobile-menu-snow-list');
 
     navList.querySelectorAll(':scope > li').forEach((item, itemIndex) => {
-      if (item.querySelector('.mobile-menu-link-snow')) return;
-
-      const linkSnow = document.createElement('div');
-      linkSnow.className = 'mobile-menu-link-snow';
-      linkSnow.setAttribute('aria-hidden', 'true');
-
-      for (let i = 0; i < 7; i++) {
-        const flake = document.createElement('span');
-        flake.textContent = i % 3 === 0 ? '•' : '❄';
-        flake.style.left = `${14 + i * 12 + itemIndex * 3}%`;
-        flake.style.fontSize = `${7 + (i % 6)}px`;
-        flake.style.opacity = `${0.5 + (i % 3) * 0.12}`;
-        flake.style.animationDuration = `${2.6 + (i % 4) * 0.35}s`;
-        flake.style.animationDelay = `${-(i + itemIndex) * 0.28}s`;
-        flake.style.setProperty('--flake-start-angle', `${-35 + ((i * 29 + itemIndex * 11) % 70)}deg`);
-        flake.style.setProperty('--flake-drift', `${-10 + ((i * 7 + itemIndex * 5) % 21)}px`);
-        flake.style.setProperty('--flake-end-angle', `${170 + ((i * 47 + itemIndex * 23) % 160)}deg`);
-        linkSnow.appendChild(flake);
-      }
-
-      item.appendChild(linkSnow);
+      item.style.position = 'relative';
     });
 
-    if (collapse.querySelector('.mobile-menu-snow')) return;
+    if (collapse.querySelector('.mobile-menu-link-snow')) return;
 
-    const snow = document.createElement('div');
-    snow.className = 'mobile-menu-snow';
-    snow.setAttribute('aria-hidden', 'true');
+    const fullMenuSnow = document.createElement('div');
+    fullMenuSnow.className = 'mobile-menu-link-snow';
+    fullMenuSnow.setAttribute('aria-hidden', 'true');
 
-    for (let i = 0; i < 28; i++) {
+    for (let i = 0; i < 52; i++) {
       const flake = document.createElement('span');
       flake.textContent = i % 4 === 0 ? '•' : '❄';
-      flake.style.left = `${(i * 19 + 3) % 100}%`;
-      flake.style.fontSize = `${7 + (i % 6)}px`;
-      flake.style.opacity = `${0.5 + (i % 5) * 0.1}`;
-      flake.style.animationDuration = `${2.4 + (i % 6) * 0.35}s`;
-      flake.style.animationDelay = `${-(i % 10) * 0.32}s`;
-      flake.style.setProperty('--menu-start-angle', `${-40 + (i * 13) % 80}deg`);
-      flake.style.setProperty('--menu-drift', `${-14 + (i * 9) % 29}px`);
-      flake.style.setProperty('--menu-end-angle', `${150 + (i * 37) % 170}deg`);
-      snow.appendChild(flake);
+      flake.style.left = `${(i * 37 + 5) % 100}%`;
+      flake.style.top = `${(i * 43) % 94}%`;
+      flake.style.fontSize = `${5 + (i % 8)}px`;
+      flake.style.opacity = `${0.38 + (i % 6) * 0.09}`;
+      flake.style.animationDuration = `${2.0 + (i % 7) * 0.32}s`;
+      flake.style.animationDelay = `${-(i % 13) * 0.19}s`;
+      flake.style.setProperty('--flake-start-angle', `${-50 + (i * 27) % 100}deg`);
+      flake.style.setProperty('--flake-middle-drift', `${-18 + (i * 13) % 37}px`);
+      flake.style.setProperty('--flake-middle-angle', `${50 + (i * 37) % 140}deg`);
+      flake.style.setProperty('--flake-drift', `${-22 + (i * 19) % 45}px`);
+      flake.style.setProperty('--flake-end-angle', `${120 + (i * 53) % 220}deg`);
+      fullMenuSnow.appendChild(flake);
     }
 
-    collapse.appendChild(snow);
+    collapse.appendChild(fullMenuSnow);
+
   }
 
   function addSnowToNavbarLetters() {
@@ -743,6 +997,10 @@ Viti mësimor 1987-1988 shënon dhe fillimin e arsimit të mesëm të përgjiths
       flake.style.animationDuration = `${2.8 + (i % 7) * 0.55}s`;
       flake.style.animationDelay = `${-(i % 9) * 0.48}s`;
       flake.style.setProperty('--nav-start-angle', `${-30 + (i * 17) % 60}deg`);
+      flake.style.setProperty('--nav-middle-drift', `${-14 + (i * 11) % 29}px`);
+      flake.style.setProperty('--nav-middle-angle', `${60 + (i * 23) % 110}deg`);
+      flake.style.setProperty('--nav-second-drift', `${-16 + (i * 13) % 33}px`);
+      flake.style.setProperty('--nav-second-angle', `${110 + (i * 29) % 150}deg`);
       flake.style.setProperty('--nav-drift', `${-12 + (i * 7) % 31}px`);
       flake.style.setProperty('--nav-end-angle', `${160 + (i * 41) % 150}deg`);
       effect.appendChild(flake);
@@ -753,6 +1011,7 @@ Viti mësimor 1987-1988 shënon dhe fillimin e arsimit të mesëm të përgjiths
 
   initializeHolidayNavbarEffect();
   addMobileMenuSnow();
+  loadMilotWeather();
 
   let indeksiAktual = 0;
   const fototReale = 7; 
