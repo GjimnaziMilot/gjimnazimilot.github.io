@@ -241,11 +241,150 @@
           }
         }
 
+        .navbar {
+          position: relative;
+          overflow: visible;
+        }
+
+        .holiday-navbar-effect {
+          position: absolute;
+          inset: 0;
+          z-index: 1005;
+          overflow: hidden;
+          pointer-events: none;
+          user-select: none;
+        }
+
+        .snowflake-nav {
+          position: absolute;
+          top: -12px;
+          color: #fff;
+          line-height: 1;
+          text-shadow: 0 0 5px rgba(255, 255, 255, 0.95);
+          animation-name: holiday-nav-snowfall;
+          animation-timing-function: linear;
+          animation-iteration-count: infinite;
+          will-change: transform;
+        }
+
+        @keyframes holiday-nav-snowfall {
+          0% {
+            transform: translate3d(0, -12px, 0) rotate(var(--nav-start-angle, 0deg));
+          }
+          100% {
+            transform: translate3d(var(--nav-drift, 18px), 64px, 0) rotate(var(--nav-end-angle, 180deg));
+          }
+        }
+
+        .navbar-custom .navbar-brand {
+          position: relative;
+          z-index: 1007;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+        }
+
+        .navbar-brand-letter {
+          position: relative;
+          display: inline-block;
+        }
+
+        .navbar-brand-letter::after {
+          content: "";
+          position: absolute;
+          left: 50%;
+          top: var(--snow-top, -1px);
+          width: var(--snow-width, 92%);
+          height: 8px;
+          transform: translateX(-50%) rotate(var(--snow-rotation, -2deg));
+          border-radius: 62% 38% 58% 42% / 70% 65% 35% 30%;
+          background:
+            radial-gradient(ellipse at 18% 82%, #fff 0 38%, transparent 40%),
+            radial-gradient(ellipse at 48% 68%, #fff 0 46%, transparent 48%),
+            radial-gradient(ellipse at 78% 86%, #fff 0 34%, transparent 36%);
+          filter: drop-shadow(0 2px 1px rgba(180, 200, 210, 0.78));
+          pointer-events: none;
+        }
+
+        .navbar-brand-space {
+          display: inline;
+        }
+
+        @media (max-width: 767px) {
+          .navbar-custom .navbar-brand {
+            margin-left: 2px;
+            padding-left: 12px;
+            padding-right: 12px;
+            font-size: 18px;
+          }
+
+          .navbar-brand-letter::after {
+            height: 7px;
+            filter: drop-shadow(0 1px 1px rgba(180, 200, 210, 0.78));
+          }
+
+          .mobile-menu-snow {
+            position: relative;
+            height: 48px;
+            margin: -1px 12px 0;
+            overflow: visible;
+            pointer-events: none;
+            user-select: none;
+          }
+
+          .mobile-menu-snow span {
+            position: absolute;
+            top: -12px;
+            color: #fff;
+            line-height: 1;
+            text-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+            animation: mobile-menu-snowfall 2.8s linear infinite;
+          }
+
+          .navbar-custom .navbar-nav > li {
+            position: relative;
+            overflow: hidden;
+          }
+
+          .mobile-menu-link-snow {
+            position: absolute;
+            inset: 0;
+            z-index: 1009;
+            pointer-events: none;
+            overflow: hidden;
+          }
+
+          .mobile-menu-link-snow span {
+            position: absolute;
+            top: -8px;
+            color: #fff;
+            line-height: 1;
+            text-shadow: 0 0 3px rgba(255, 255, 255, 0.88);
+            animation: mobile-link-snowfall 3.2s linear infinite;
+          }
+
+          @keyframes mobile-link-snowfall {
+            from {
+              transform: translate3d(0, -3px, 0) rotate(var(--flake-start-angle, 0deg));
+            }
+            to {
+              transform: translate3d(var(--flake-drift, 5px), 54px, 0) rotate(var(--flake-end-angle, 210deg));
+            }
+          }
+
+          @keyframes mobile-menu-snowfall {
+            from {
+              transform: translate3d(0, -5px, 0) rotate(var(--menu-start-angle, 0deg));
+            }
+            to {
+              transform: translate3d(var(--menu-drift, 10px), 62px, 0) rotate(var(--menu-end-angle, 180deg));
+            }
+          }
+        }
+
     </style>
 </head>
 <body>
 
-<nav class="navbar navbar-custom" style="margin-bottom: 0px !important;">
+<nav class="navbar navbar-custom" id="mainNavbar" style="margin-bottom: 0px !important;">
   <div class="container">
     <div class="navbar-header">
       <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myNavbar" aria-expanded="false">
@@ -413,6 +552,137 @@ Viti mësimor 1987-1988 shënon dhe fillimin e arsimit të mesëm të përgjiths
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 
 <script>
+  function addMobileMenuSnow() {
+    if (window.innerWidth > 767) return;
+
+    const now = new Date();
+    const localDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const startDate = new Date(2026, 11, 20);
+    const endDate = new Date(2027, 0, 11);
+    if (localDate < startDate || localDate >= endDate) return;
+
+    const collapse = document.getElementById('myNavbar');
+    if (!collapse) return;
+
+    const navList = collapse.querySelector('.navbar-nav');
+    if (navList) navList.classList.remove('mobile-menu-snow-list');
+
+    navList.querySelectorAll(':scope > li').forEach((item, itemIndex) => {
+      if (item.querySelector('.mobile-menu-link-snow')) return;
+
+      const linkSnow = document.createElement('div');
+      linkSnow.className = 'mobile-menu-link-snow';
+      linkSnow.setAttribute('aria-hidden', 'true');
+
+      for (let i = 0; i < 7; i++) {
+        const flake = document.createElement('span');
+        flake.textContent = i % 3 === 0 ? '•' : '❄';
+        flake.style.left = `${14 + i * 12 + itemIndex * 3}%`;
+        flake.style.fontSize = `${7 + (i % 6)}px`;
+        flake.style.opacity = `${0.5 + (i % 3) * 0.12}`;
+        flake.style.animationDuration = `${2.6 + (i % 4) * 0.35}s`;
+        flake.style.animationDelay = `${-(i + itemIndex) * 0.28}s`;
+        flake.style.setProperty('--flake-start-angle', `${-35 + ((i * 29 + itemIndex * 11) % 70)}deg`);
+        flake.style.setProperty('--flake-drift', `${-10 + ((i * 7 + itemIndex * 5) % 21)}px`);
+        flake.style.setProperty('--flake-end-angle', `${170 + ((i * 47 + itemIndex * 23) % 160)}deg`);
+        linkSnow.appendChild(flake);
+      }
+
+      item.appendChild(linkSnow);
+    });
+
+    if (collapse.querySelector('.mobile-menu-snow')) return;
+
+    const snow = document.createElement('div');
+    snow.className = 'mobile-menu-snow';
+    snow.setAttribute('aria-hidden', 'true');
+
+    for (let i = 0; i < 28; i++) {
+      const flake = document.createElement('span');
+      flake.textContent = i % 4 === 0 ? '•' : '❄';
+      flake.style.left = `${(i * 19 + 3) % 100}%`;
+      flake.style.fontSize = `${7 + (i % 6)}px`;
+      flake.style.opacity = `${0.5 + (i % 5) * 0.1}`;
+      flake.style.animationDuration = `${2.4 + (i % 6) * 0.35}s`;
+      flake.style.animationDelay = `${-(i % 10) * 0.32}s`;
+      flake.style.setProperty('--menu-start-angle', `${-40 + (i * 13) % 80}deg`);
+      flake.style.setProperty('--menu-drift', `${-14 + (i * 9) % 29}px`);
+      flake.style.setProperty('--menu-end-angle', `${150 + (i * 37) % 170}deg`);
+      snow.appendChild(flake);
+    }
+
+    collapse.appendChild(snow);
+  }
+
+  function addSnowToNavbarLetters() {
+    const brand = document.querySelector('.navbar-custom .navbar-brand');
+    if (!brand) return;
+
+    const text = brand.textContent;
+    const fragment = document.createDocumentFragment();
+
+    Array.from(text).forEach((character) => {
+      if (character === ' ') {
+        fragment.appendChild(document.createTextNode(' '));
+        return;
+      }
+
+      const letter = document.createElement('span');
+      letter.className = 'navbar-brand-letter';
+      letter.textContent = character;
+      const snowIndex = Array.from(text).indexOf(character);
+      const width = 84 + ((snowIndex * 7) % 17);
+      const rotation = -4 + ((snowIndex * 3) % 9);
+      const topOffset = -2 + ((snowIndex * 5) % 4);
+      letter.style.setProperty('--snow-width', `${width}%`);
+      letter.style.setProperty('--snow-rotation', `${rotation}deg`);
+      letter.style.setProperty('--snow-top', `${topOffset}px`);
+      fragment.appendChild(letter);
+    });
+
+    brand.replaceChildren(fragment);
+  }
+
+  function initializeHolidayNavbarEffect() {
+    const now = new Date();
+    const localDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const startDate = new Date(2026, 11, 20);
+    const endDate = new Date(2027, 0, 11);
+
+    if (localDate < startDate || localDate >= endDate) {
+      return;
+    }
+
+    addSnowToNavbarLetters();
+
+    const navbar = document.getElementById('mainNavbar');
+    if (!navbar) return;
+
+    const effect = document.createElement('div');
+    effect.className = 'holiday-navbar-effect';
+    effect.setAttribute('aria-hidden', 'true');
+
+    for (let i = 0; i < 28; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'snowflake-nav';
+      flake.textContent = i % 4 === 0 ? '•' : '❄';
+      flake.style.left = `${(i * 37 + 3) % 100}%`;
+      flake.style.fontSize = `${7 + (i % 6)}px`;
+      flake.style.opacity = `${0.45 + (i % 5) * 0.12}`;
+      flake.style.animationDuration = `${2.8 + (i % 7) * 0.55}s`;
+      flake.style.animationDelay = `${-(i % 9) * 0.48}s`;
+      flake.style.setProperty('--nav-start-angle', `${-30 + (i * 17) % 60}deg`);
+      flake.style.setProperty('--nav-drift', `${-12 + (i * 7) % 31}px`);
+      flake.style.setProperty('--nav-end-angle', `${160 + (i * 41) % 150}deg`);
+      effect.appendChild(flake);
+    }
+
+    navbar.appendChild(effect);
+  }
+
+  initializeHolidayNavbarEffect();
+  addMobileMenuSnow();
+
   let indeksiAktual = 0;
   const fototReale = 7; 
   const track = document.getElementById('sliderTrack');
