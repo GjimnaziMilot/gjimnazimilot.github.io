@@ -55,6 +55,74 @@
             object-fit: cover !important; /* Bëhet cover sipas kërkesës tënde */
         }
 
+        @media (min-width: 768px) {
+            .carousel-custom-item img,
+            .carousel-custom-inner .carousel-custom-item:first-child img,
+            .carousel-custom-inner .carousel-custom-item:last-child img {
+                width: 100% !important;
+                height: 420px !important;
+                object-fit: cover !important;
+            }
+
+            .homepage-desktop-grid {
+                display: grid;
+                grid-template-columns: minmax(0, 58fr) minmax(340px, 42fr);
+                align-items: stretch;
+                gap: 24px;
+                max-width: 1500px;
+                margin: 24px auto 40px;
+                padding: 0 20px;
+            }
+
+            .homepage-desktop-grid .hero-section {
+                width: 100%;
+                left: auto;
+                right: auto;
+                margin: 0;
+            }
+
+            .homepage-desktop-grid .seksion-informacion {
+                max-width: none;
+                width: 100%;
+                min-height: 420px;
+                height: 420px;
+                margin: 0;
+                padding: 22px;
+                overflow: hidden;
+                border-radius: 8px;
+                box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            }
+
+            .homepage-desktop-grid .seksion-informacion .row,
+            .homepage-desktop-grid .seksion-informacion .col-md-8,
+            .homepage-desktop-grid .seksion-informacion .col-md-4 {
+                width: 100%;
+                float: none;
+            }
+
+            .homepage-desktop-grid .seksion-informacion .col-md-4 {
+                margin-top: 18px;
+            }
+
+            .homepage-desktop-grid .seksion-informacion h2 {
+                margin-top: 0;
+                margin-bottom: 14px;
+                font-size: 26px;
+            }
+
+            .homepage-desktop-grid .seksion-informacion p {
+                margin-bottom: 16px;
+                line-height: 1.55;
+                font-size: 15px;
+            }
+
+            .homepage-desktop-grid .panel-lajme {
+                padding: 14px 16px;
+                border-left-width: 4px;
+            }
+        }
+
+
         /* Pikat treguese fiks pranë fotos */
         .custom-indicators {
             position: absolute;
@@ -406,6 +474,7 @@
   </div>
 </nav>
 
+<div class="homepage-desktop-grid">
 <div class="hero-section">
   <div class="carousel-custom-container">
     
@@ -470,7 +539,9 @@ Viti mësimor 1987-1988 shënon dhe fillimin e arsimit të mesëm të përgjiths
         </ul>
       </div>
     </div>
+    </div>
   </div>
+</div>
 </div>
 
 <!-- ======================================================== -->
